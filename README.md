@@ -4,6 +4,12 @@
 
 CutAndRun brings eight everyday media tools together in one lightweight workspace. Choose a tool, drag in a file, adjust it in the preview, and download the result. There's no account, server upload or build step.
 
+## Screenshots
+
+![CutAndRun home screen showing eight creative tools](docs/screenshots/toolkit.jpg)
+
+Local preview of the released toolkit.
+
 ## Tools
 
 | Tool | What it does | Output |
