@@ -1,10 +1,21 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>CutAndRun — Create without limits.</title><link rel="stylesheet" href="src/style.css"><link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
+<style>
+    .support-flower{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;text-decoration:none;border-radius:8px}
+    .support-flower img{display:block;width:138px;height:auto;max-width:100%}
+    .support-flower:hover{filter:brightness(.96)}
+    .support-flower:focus-visible{outline:2px solid #f59e0b;outline-offset:3px}
+    @media print{.support-flower{display:none!important}}
+
+    .hero .support-flower{margin:16px 0 0;padding:0;position:relative;z-index:1}
+    .hero .support-flower img{position:static;width:138px;height:auto;margin:0;max-width:100%}
+    @media(max-width:560px){.hero .support-flower img{width:125px}}
+</style>
 </head>
 <body>
 <header><div class="wrap row"><a href="./"><svg width="37" height="37" viewBox="0 0 40 40" fill="#ff612d"><path d="M2 14Q1 12 4 10L19 2Q20 1 22 2L37 10Q40 12 37 14L22 22Q20 23 18 22Z"/><path d="m2 18 16 8q2 1 4 0l16-8v5l-16 8q-2 1-4 0L2 23zm0 9 16 8q2 1 4 0l16-8v4l-16 8q-2 1-4 0L2 31z"/></svg>CutAndRun</a><button id="privacy"><i data-i="shield-check"></i><span>Local processing</span></button><button id="theme" aria-label="Toggle theme"></button><button id="help" aria-label="Help"><i data-i="circle-help"></i></button></div></header>
-<main class="wrap"><section class="hero"><div><h1>Create without <span>limits.<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path fill="#ff672d" d="M1 9Q85 -6 197 5Q201 6 196 8Q110 4 4 12Z"/></svg></span></h1><p>Edit, convert, and create right in your browser.</p></div><img src="assets/buddy.svg" alt=""></section>
+<main class="wrap"><section class="hero"><div><h1>Create without <span>limits.<svg viewBox="0 0 200 12" preserveAspectRatio="none"><path fill="#ff672d" d="M1 9Q85 -6 197 5Q201 6 196 8Q110 4 4 12Z"/></svg></span></h1><p>Edit, convert, and create right in your browser.</p><a class="support-flower" href="https://www.buymeacoffee.com/itsaugust" target="_blank" rel="noopener noreferrer" title="Support August (optional)"><img src="support-flower.svg" alt="Buy me a flower — support August" width="185" height="50"></a></div><img src="assets/buddy.svg" alt=""></section>
 <div class="bar row"><nav></nav><label class="search"><i data-i="search"></i><input type="search" id="query" placeholder="Search tools" aria-label="Search tools"><kbd>/</kbd></label></div>
 <section id="grid"></section></main>
 <dialog><div class="row"><h2></h2><button aria-label="Close" id="close"><i data-i="x"></i></button></div><div id="work"></div></dialog>
