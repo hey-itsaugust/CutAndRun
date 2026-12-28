@@ -1,78 +1,74 @@
 # CutAndRun
 
-**A browser-local creative toolkit for editing, converting and exporting media.**
+Eight free, open-source creative tools for editing, converting and exporting media directly in your browser. No accounts or server uploads.
 
-CutAndRun brings eight everyday media tools together in one lightweight workspace. Choose a tool, drag in a file, adjust it in the preview, and download the result. There's no account, server upload or build step.
-
-## Screenshots
+**[Open CutAndRun ↗](https://cutandrun.vercel.app/)** · [Download ZIP](https://github.com/hey-itsaugust/CutAndRun/archive/refs/heads/main.zip)
 
 ![CutAndRun home screen showing eight creative tools](docs/screenshots/toolkit.jpg)
 
-Local preview of the released toolkit.
+## What you can do
 
-## Tools
+- Edit images, remove simple backgrounds, and convert image formats.
+- Compress videos, create GIFs, and trim audio.
+- Beautify screenshots and extract color palettes.
 
-| Tool | What it does | Output |
-| --- | --- | --- |
-| Image Editor | Centered cropping, rotation, brightness and contrast | PNG, PDF |
-| Background Remover | Choose a background color and adjust color-distance tolerance | Transparent PNG, PDF |
-| Video Compressor | Resize video and select a target bitrate | WebM |
-| GIF Creator | Animate 2–100 images or a short segment of a video | GIF |
-| Audio Trimmer | Select a start and end time and export a clip | WAV |
-| Screenshot Beautifier | Add a colored backdrop, padding, rounded corners and a shadow | PNG, PDF |
-| File Converter | Convert browser-readable images with adjustable JPEG/WebP quality | PNG, JPEG, WebP, PDF |
-| Color Palette Generator | Extract representative colors, copy HEX values and export a palette | TXT, PDF |
+Choose a tool, drop in your file, adjust the preview, and download your result. Search, categories, favorites, and light or dark themes help you find what you need.
 
-Search, category filters, favorites, and light/dark themes help you find frequently used tools.
+Files stay in your browser. Video and audio support depends on your browser; background removal is color-based, not AI segmentation.
 
-## Run locally
+<details>
+<summary>Run locally, source layout, tests and limitations</summary>
 
-Clone the repository and serve its root with a simple HTTP server:
+### Run locally
 
-```bash
-git clone https://github.com/hey-itsaugust/CutAndRun.git
-cd CutAndRun
+Download and extract the [ZIP](https://github.com/hey-itsaugust/CutAndRun/archive/refs/heads/main.zip), or clone this repository. Open a terminal inside the project folder and run:
+
+```sh
 python -m http.server 8000
 ```
 
-Open http://localhost:8000 in a recent desktop browser. Modern Chromium-based browsers are recommended for the video tool. An HTTP server is needed because the app uses JavaScript modules.
+Visit [localhost:8000](http://localhost:8000). No npm install, build step, API key or external service is required. An HTTP server is needed for JavaScript modules. Modern Chromium-based browsers are recommended for video.
 
-No npm install, API key or external service is required. All runtime dependencies and the font are bundled.
+### Tools and export formats
 
-## Privacy
+| Tool | Output |
+| --- | --- |
+| Image Editor | PNG, PDF |
+| Background Remover | Transparent PNG, PDF |
+| Video Compressor | WebM |
+| GIF Creator | GIF |
+| Audio Trimmer | WAV |
+| Screenshot Beautifier | PNG, PDF |
+| File Converter | PNG, JPEG, WebP, PDF |
+| Color Palette Generator | TXT, PDF |
 
-The app processes selected media within your browser using Canvas, Web Audio, MediaRecorder and local JavaScript modules. It does not upload files to a server. Favorites and theme preferences are stored in browser local storage. Closing a tool resets the current editing session; download the result before closing it.
+### Source layout
 
-## Limitations
-
-- Background removal is color-based; it works best on simple backgrounds and is not AI segmentation.
-- Browser codec support determines which inputs can be decoded.
-- Video conversion records a canvas in real time to WebM. Keep the tab active during compression; the result may not be smaller than the original.
-- GIF creation from video is limited to a short segment, and images over 32 megapixels are rejected by the image tools.
-- Large files and high-resolution exports may exceed browser memory or codec limits.
-
-## Source layout
-
-- `index.html`, `style.css`, `app.js`: interface and processing logic.
-- `art.js`, `icons.js`, `buddy.svg`, `dm.woff2`: artwork, icons and font.
-- `gif.js`, `pdf-lib.mjs`, `pdf.mjs`: GIF encoder and PDF generation.
-- `licenses.txt`: original third-party license notices.
-- `smoke.test.mjs`: basic module and export format checks.
+- `index.html` — browser entry point.
+- `src/` — application, styling, artwork, icons and exporters.
+- `assets/` — bundled font and illustration.
+- `vendor/` — PDF library and third-party licenses.
+- `tests/` — smoke tests.
+- `docs/` — screenshots.
 
 Run the tests with Node.js 24 or newer:
 
-```bash
-node --test smoke.test.mjs
+```sh
+node --test tests/smoke.test.mjs
 ```
 
-These checks validate local GIF and PDF generation; they do not substitute for interactive browser and media-codec testing.
+These check the entry point, bundled assets, local GIF generation and PDF exports. They are not a substitute for interactive browser and codec testing.
 
-## Contributing
+### Privacy and limitations
 
-Bug reports and pull requests are welcome. Include your browser, media format, and steps to reproduce the issue. Avoid attaching sensitive media to public issues.
+Favorites and theme preferences are stored in browser local storage. Closing a tool resets the current editing session, so download your result first.
 
-## Licenses
+Video compression records a canvas in real time to WebM; keep the tab active and note that the output may not be smaller. GIFs accept 2–100 images or a short video segment. Images over 32 megapixels are rejected by the image tools. Large files may exceed browser memory or codec limits.
 
-Bundled libraries, artwork dependencies, and the font retain their original licenses; see [third-party notices](licenses.txt). The original CutAndRun source is released under the [MIT License](LICENSE).
+Bug reports and pull requests are welcome. Include the browser, media format and reproduction steps; avoid attaching sensitive media to public issues.
+
+</details>
+
+[MIT License](LICENSE) · [Third-party notices](vendor/licenses.txt)
 
 Built with AI assistance by [August](https://github.com/hey-itsaugust).

@@ -1,4 +1,4 @@
-import {PDFDocument, rgb} from './pdf-lib.mjs'
+import {PDFDocument, rgb} from '../vendor/pdf-lib.mjs'
 
 export async function makePdf(png, palette) {
   const doc = await PDFDocument.create()

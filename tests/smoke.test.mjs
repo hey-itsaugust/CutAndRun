@@ -1,17 +1,20 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
-import { GIFEncoder, quantize, applyPalette } from './gif.js';
-import { makePdf } from './pdf.mjs';
-import { PDFDocument } from './pdf-lib.mjs';
+import { GIFEncoder, quantize, applyPalette } from '../src/gif.js';
+import { makePdf } from '../src/pdf.mjs';
+import { PDFDocument } from '../vendor/pdf-lib.mjs';
 
 test('entry point references bundled JavaScript and CSS', async () => {
-  const html = await readFile(new URL('./index.html', import.meta.url), 'utf8');
+  const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
   assert.match(html, /CutAndRun/);
-  for (const path of ['app.js', 'style.css', 'buddy.svg']) {
+  for (const path of ['src/app.js', 'src/style.css', 'assets/buddy.svg']) {
     assert.ok(html.includes(path));
-    assert.ok((await readFile(new URL(path, import.meta.url))).length);
+    assert.ok((await readFile(new URL(path, new URL('../', import.meta.url)))).length);
   }
+  const css = await readFile(new URL('../src/style.css', import.meta.url), 'utf8');
+  assert.match(css, /url\(\.\.\/assets\/dm\.woff2\)/);
+  assert.ok((await readFile(new URL('../assets/dm.woff2', import.meta.url))).length);
 });
 
 test('GIF exporter forms GIF89a with a trailer', () => {

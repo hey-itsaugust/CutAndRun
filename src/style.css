@@ -1,4 +1,4 @@
-@font-face{font-family:DM;src:url(dm.woff2);font-weight:100 1000}
+@font-face{font-family:DM;src:url(../assets/dm.woff2);font-weight:100 1000}
 *{box-sizing:border-box}
 body{--bg:#faf9f6;--card:#fff;--ink:#1d1c1a;--muted:#696863;--line:#e4e2dc;--soft:#f4f3ef;background:var(--bg);color:var(--ink);font:16px DM,sans-serif;margin:0}
 body.dark{--bg:#191919;--card:#252525;--ink:#fffaf5;--muted:#bebcb7;--line:#424242;--soft:#333;color-scheme:dark}
