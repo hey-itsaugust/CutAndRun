@@ -4,6 +4,10 @@ Eight free, open-source creative tools for editing, converting and exporting med
 
 **[Open CutAndRun ↗](https://cutandrun.vercel.app/)** · [Download ZIP](https://github.com/hey-itsaugust/CutAndRun/archive/refs/heads/main.zip)
 
+<a href="https://www.buymeacoffee.com/itsaugust"><img src="support-flower.svg" alt="Buy me a flower — support August" width="160"></a>
+
+_Optional support for more free, open-source tools._
+
 ![CutAndRun home screen showing eight creative tools](docs/screenshots/toolkit.jpg)
 
 ## What you can do
@@ -15,12 +19,6 @@ Eight free, open-source creative tools for editing, converting and exporting med
 Choose a tool, drop in your file, adjust the preview, and download your result. Search, categories, favorites, and light or dark themes help you find what you need.
 
 Files stay in your browser. Video and audio support depends on your browser; background removal is color-based, not AI segmentation.
-
-## Support this project
-
-CutAndRun is free and open source. If it helps you, buying me a flower is an optional way to support more free tools.
-
-<a href="https://www.buymeacoffee.com/itsaugust"><img src="support-flower.svg" alt="Buy me a flower — support August" width="160"></a>
 
 <details>
 <summary>Run locally, source layout, tests and limitations</summary>
