@@ -16,6 +16,12 @@ Choose a tool, drop in your file, adjust the preview, and download your result. 
 
 Files stay in your browser. Video and audio support depends on your browser; background removal is color-based, not AI segmentation.
 
+## Support this project
+
+CutAndRun is free and open source. If it helps you, buying me a flower is an optional way to support more free tools.
+
+<a href="https://www.buymeacoffee.com/itsaugust"><img src="support-flower.svg" alt="Buy me a flower — support August" width="160"></a>
+
 <details>
 <summary>Run locally, source layout, tests and limitations</summary>
 
